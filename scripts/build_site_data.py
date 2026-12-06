@@ -9,7 +9,7 @@ synthetic research data, and writes only aggregate results for browser display.
 from datetime import datetime, timezone
 import json
 from pathlib import Path
-from src.analysis import session_clicks
+from src.analysis import session_clicks, session_length_distribution
 from src.data import load_data, POSITIONS
 
 OUTPUT = Path("docs/data/summary.json")
@@ -54,6 +54,7 @@ def build_summary(df):
         "categories": sorted(observed["category_code"].dropna().unique().tolist()),
         "counts": counts,
         "maya_session": maya,
+        "session_lengths": session_length_distribution(df),
     }
 
 def main():
