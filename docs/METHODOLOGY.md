@@ -27,3 +27,9 @@ Maya is a fictional narrative device. Her sequence is based on anonymous session
 ## Future study design
 
 A better test of the effect of product positioning would capture impression-level exposure, inventory, placement, page layout, click events and purchases, followed by a properly designed randomized experiment where feasible. Those data are *not* present here.
+
+## Interactive learning demonstration (not historical data)
+
+The website's **Try a click** lab is a fictional browser-only mini-store with six illustrative products, prices and categories. It demonstrates the difference between a user-visible product and an event record. Every click creates a local `DEMO-LOCAL` session event with click order, product code, category, colour, screen position, price and page number. The website never saves or uploads those clicks and never joins them to the UCI dataset. Visitors may explicitly download their own demonstration log as a CSV file. Refreshing clears the local session.
+
+The real Maya sequence and published analysis remain grounded in the UCI dataset. Do not present the demonstration click events as observed results, 2008 inventory, an original website reconstruction, or evidence of shopper intentions.
