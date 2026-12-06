@@ -102,6 +102,60 @@ function renderSessionLengths(data) {
   }
 }
 
+function enableMayaStepper(data) {
+  const steps = data.maya_session || [];
+  const cards = Array.from(document.querySelectorAll('#click-trail .trail-item'));
+  const previous = $('maya-previous'), next = $('maya-next');
+  const label = $('maya-progress-label'), bar = $('maya-progress-fill');
+  const details = $('maya-active-detail');
+  if (!steps.length || !cards.length || !previous || !next) return;
+  let active = 0;
+  function showStep() {
+    cards.forEach((card, i) => {
+      card.classList.toggle('maya-current', i === active);
+      if (i === active) card.setAttribute('aria-current', 'step');
+      else card.removeAttribute('aria-current');
+    });
+    previous.disabled = active === 0;
+    next.disabled = active === steps.length - 1;
+    label.textContent = 'Recorded click ' + (active + 1) + ' of ' + steps.length;
+    bar.style.width = ((active + 1) / steps.length * 100).toFixed(1) + '%';
+    const item = steps[active];
+    const price = item.price === null || !Number.isFinite(Number(item.price)) ?
+      'price not recorded' : '
+  try {
+    const response = await fetch('./data/summary.json',{cache:'no-cache'});
+    if (!response.ok) throw new Error('Summary data file is not published yet (HTTP '+response.status+').');
+    dataset = await response.json();
+    if (!dataset || !Array.isArray(dataset.counts)) throw new Error('Summary format is invalid.');
+    for (const m of dataset.months) option($('month'),m,monthNames[m] || 'Month '+m);
+    for (const c of dataset.categories) option($('category'),c,'Category '+c);
+    $('month').addEventListener('change',renderChart);
+    $('category').addEventListener('change',renderChart);
+    renderTrail(dataset);
+    enableMayaStepper(dataset);
+    renderChart();
+    renderSessionLengths(dataset);
+  } catch (error) {
+    const msg = 'Real-data visualization is unavailable: '+error.message
+      +' The GitHub Actions build must complete successfully before the charts appear.';
+    $('session-state').textContent = msg;
+    $('chart-state').textContent = msg;
+    $('session-chart-state').textContent = msg;
+  }
+}
+main();
+ + Number(item.price).toFixed(2);
+    details.textContent = 'Click ' + item.order + ' · Product code ' +
+      (item.model || 'unavailable') + ' · Category code ' + item.category +
+      ' · ' + (item.position || 'position unknown') + ' · ' + price +
+      '. These fields describe a recorded event, not the shopper’s thoughts.';
+  }
+  previous.addEventListener('click', () => { if (active > 0) { active--; showStep(); } });
+  next.addEventListener('click', () => { if (active < steps.length - 1) { active++; showStep(); } });
+  showStep();
+}
+
 async function main() {
   try {
     const response = await fetch('./data/summary.json',{cache:'no-cache'});

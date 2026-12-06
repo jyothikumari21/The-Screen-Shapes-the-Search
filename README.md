@@ -12,6 +12,10 @@ The project now includes [**advanced analytics**](https://jyothikumari21.github.
 
 **Start learning:** [**Complete step-by-step course**](docs/LEARN_THE_PROJECT.md) · [**Business case study**](docs/CASE_STUDY.md) · [**Data dictionary**](docs/DATA_DICTIONARY.md) · [**Analytics notebook 02**](notebooks/02_clickstream_analytics.ipynb).
 
+### New: Maya's interactive six-click walkthrough
+
+In the [**Maya session chapter**](https://jyothikumari21.github.io/The-Screen-Shapes-the-Search/#journey), Previous/Next controls highlight each genuine recorded click and reveal its product code, category, position and price. The interface does **not** reconstruct unseen products or a real shopper's thoughts.
+
 ### Session-length analysis
 
 The [**Session length**](https://jyothikumari21.github.io/The-Screen-Shapes-the-Search/#sessions) chapter calculates the distribution of recorded product clicks per anonymous session from the real UCI source. It shows six distinct click-count ranges (1, 2, 3–4, 5–9, 10–19, 20+) and the mean, median and maximum click count. **Session length here means a count of clicks, not elapsed time.** This full-dataset result is not affected by the screen-position filters.

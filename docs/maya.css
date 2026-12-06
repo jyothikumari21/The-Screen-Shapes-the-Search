@@ -1,0 +1,13 @@
+/* Step-by-step guided playback of the authentic anonymous Maya session */
+.maya-stepper{display:flex;flex-wrap:wrap;align-items:center;gap:15px;background:#fffdf9;border:1px solid #d8d0c6;padding:14px 18px;margin:18px 0}
+.maya-stepper button{font:700 .79rem 'DM Sans',sans-serif;padding:12px 15px;border:1px solid #8e7cad;background:#fff;color:#4b3b67;cursor:pointer;border-radius:4px}
+.maya-stepper button:hover:enabled{background:#e7deee}
+.maya-stepper button:disabled{opacity:.4;cursor:not-allowed}
+.maya-step-progress{min-width:125px;flex:1;text-align:center;font-size:.82rem;color:#61576b}
+.maya-progress-track{height:7px;background:#eae5e1;border-radius:8px;overflow:hidden;max-width:320px;margin:9px auto 0}
+.maya-progress-track>span{display:block;height:100%;width:0;background:#8873b2;transition:width .24s ease}
+.maya-active-detail{padding:15px 18px;background:#ece7f1;color:#50445d;border-left:3px solid #8873b2;font-size:.85rem;margin:0 0 19px}
+.trail-item.maya-current{border:2px solid #806cac;background:#eee9f5;box-shadow:0 8px 18px #3c305017}
+.trail-item.maya-current .index{color:#4e3a86}
+@media(max-width:600px){.maya-stepper{gap:8px;padding:12px}.maya-stepper button{flex:1;font-size:.73rem;padding:10px}.maya-step-progress{order:-1;flex:0 0 100%}}
+@media(prefers-reduced-motion:reduce){.maya-progress-track>span{transition:none}}

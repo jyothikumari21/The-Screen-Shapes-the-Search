@@ -69,14 +69,15 @@ def build_insights(df: pd.DataFrame) -> dict:
 
     # Consecutive *recorded* clicks within each anonymous session.
     # Ties in click order are skipped: the next clicked item is ambiguous.
-    sequence = df.dropna(subset=["session_id", "order", "page_1_main_category"]).copy()
-    sequence["_category"] = sequence["page_1_main_category"].astype(str)
+    sequence = df.dropna(subset=["session_id", "order"]).copy()
+    sequence["_category"] = sequence["page_1_main_category"].astype("string")
     sequence = sequence.sort_values(["session_id", "order"], kind="mergesort")
     by_session = sequence.groupby("session_id", sort=False)
     sequence["_next_category"] = by_session["_category"].shift(-1)
     sequence["_next_order"] = by_session["order"].shift(-1)
     adjacent = sequence[
-        sequence["_next_category"].notna()
+        sequence["_category"].notna()
+        & sequence["_next_category"].notna()
         & (sequence["_next_order"] > sequence["order"])
     ]
     pairs = (

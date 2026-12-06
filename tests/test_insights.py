@@ -55,3 +55,11 @@ def test_empty_source_produces_zero_counts():
     assert result["quality"]["click_rows"] == 0
     assert result["transitions"]["total_pairs"] == 0
     assert sum(x["clicks"] for x in result["price"]["bins"]) == 0
+
+
+def test_missing_category_does_not_bridge_unobserved_sequence():
+    # Missing category in click 2 means click 1 and 3 are not adjacent.
+    df = fixture().iloc[:3].copy()
+    df.loc[df.index[1], "page_1_main_category"] = None
+    out = build_insights(df)
+    assert out["transitions"]["total_pairs"] == 0
