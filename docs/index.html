@@ -7,13 +7,15 @@
   <meta name="description" content="A human-centred exploration of clickstream data, screen positions and online shopping.">
   <title>The Screen Shapes the Search · Clickstream & UX</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="demo.css">
   <script src="site.js" defer></script>
+  <script src="demo.js" defer></script>
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
   <header class="topbar">
     <a href="#top" class="brand"><span class="logo">S<span>↗</span></span><span>THE SCREEN SHAPES THE SEARCH</span></a>
-    <nav aria-label="Main navigation"><a href="#journey">The journey</a><a href="#explore">Explore data</a><a href="#methods">Methods</a><a href="https://github.com/jyothikumari21/The-Screen-Shapes-the-Search">GitHub ↗</a></nav>
+    <nav aria-label="Main navigation"><a href="#journey">The journey</a><a href="#try">Try a click</a><a href="#explore">Explore data</a><a href="#methods">Methods</a><a href="https://github.com/jyothikumari21/The-Screen-Shapes-the-Search">GitHub ↗</a></nav>
   </header>
   <main id="main">
     <section id="top" class="hero section">
@@ -60,6 +62,55 @@
         <article><div class="view-tag">WHAT MAYA MIGHT EXPERIENCE</div><h3>The visible store</h3><p>Product pictures, style, colour, placement and price — all interpreted in a moment.</p><div class="preview-box">A designed shopping interface<br><span>what is noticed is unknown</span></div></article>
         <article><div class="view-tag">WHAT THE DATA ACTUALLY RECORDS</div><h3>The clickstream</h3><p>Session ID, click order, product code, category, colour, screen location and price.</p><div class="code-box"><span>session_id</span> 18817<br><span>order</span> click sequence<br><span>location</span> 1 to 6<br><span>price</span> USD</div></article>
       </div>
+    </section>
+    <section id="try" class="section chapter interactive-chapter">
+      <div class="section-tag">INTERACTIVE LAB / TRY IT YOURSELF</div>
+      <div class="demo-intro">
+        <div>
+          <h2>Be the shopper.<br><em>See the data.</em></h2>
+          <p class="intro">Click any product in this fictional store. The left side feels like shopping. The right side reveals the structured event created by each click.</p>
+        </div>
+        <div class="demo-honesty"><strong>Illustrative experience — not original 2008 store data.</strong><p>These six products and prices are invented only for this hands-on demonstration. Maya's separate session and all research charts use the real UCI data.</p></div>
+      </div>
+      <div class="demo-shell">
+        <div class="demo-shop" aria-label="Fictional six-position shopping interface">
+          <div class="demo-window">
+            <div class="demo-window-bar"><span class="demo-dots" aria-hidden="true">● ● ●</span><span>THE LITTLE EDIT / DEMO SHOP</span><span>♧</span></div>
+            <div class="demo-shop-heading"><span>New arrivals</span><small>Six items · one page</small></div>
+            <div id="demo-products" class="demo-products">
+              <button type="button" class="demo-product" data-position="1" data-model="DEMO-TOP-01" data-category="Tops" data-colour="Clay" data-price="42.00">
+                <span class="demo-art demo-art-1" aria-hidden="true"><span class="shape shirt"></span></span><span class="demo-product-name">Soft-knit top</span><span class="demo-product-details">$42.00 <span>·</span> Clay</span><span class="demo-number">01 / top left</span>
+              </button>
+              <button type="button" class="demo-product" data-position="2" data-model="DEMO-BAG-02" data-category="Accessories" data-colour="Lilac" data-price="38.00">
+                <span class="demo-art demo-art-2" aria-hidden="true"><span class="shape bag"></span></span><span class="demo-product-name">Everyday tote</span><span class="demo-product-details">$38.00 <span>·</span> Lilac</span><span class="demo-number">02 / top middle</span>
+              </button>
+              <button type="button" class="demo-product" data-position="3" data-model="DEMO-TEE-03" data-category="Tops" data-colour="Sand" data-price="29.00">
+                <span class="demo-art demo-art-3" aria-hidden="true"><span class="shape shirt"></span></span><span class="demo-product-name">Relaxed tee</span><span class="demo-product-details">$29.00 <span>·</span> Sand</span><span class="demo-number">03 / top right</span>
+              </button>
+              <button type="button" class="demo-product" data-position="4" data-model="DEMO-SHOE-04" data-category="Footwear" data-colour="Rose" data-price="55.00">
+                <span class="demo-art demo-art-4" aria-hidden="true"><span class="shape shoe"></span></span><span class="demo-product-name">Comfy flats</span><span class="demo-product-details">$55.00 <span>·</span> Rose</span><span class="demo-number">04 / bottom left</span>
+              </button>
+              <button type="button" class="demo-product" data-position="5" data-model="DEMO-DRESS-05" data-category="Dresses" data-colour="Plum" data-price="64.00">
+                <span class="demo-art demo-art-5" aria-hidden="true"><span class="shape dress"></span></span><span class="demo-product-name">Midi dress</span><span class="demo-product-details">$64.00 <span>·</span> Plum</span><span class="demo-number">05 / bottom middle</span>
+              </button>
+              <button type="button" class="demo-product" data-position="6" data-model="DEMO-BAG-06" data-category="Accessories" data-colour="Beige" data-price="36.00">
+                <span class="demo-art demo-art-6" aria-hidden="true"><span class="shape bag"></span></span><span class="demo-product-name">Canvas shopper</span><span class="demo-product-details">$36.00 <span>·</span> Beige</span><span class="demo-number">06 / bottom right</span>
+              </button>
+            </div>
+            <p class="demo-store-note">A fictional product grid for exploring the clickstream concept. No purchases are possible.</p>
+          </div>
+        </div>
+        <aside class="demo-data-panel" aria-label="Demo event data">
+          <div class="demo-panel-heading"><span class="demo-panel-dot"></span> EVENT STREAM <span class="demo-live">LIVE · THIS PAGE ONLY</span></div>
+          <p class="demo-data-intro">Each click becomes one row of data. Try clicking the same product twice or moving to a different screen position.</p>
+          <div class="demo-counter"><strong id="demo-count" aria-live="polite">0</strong><span>clicks recorded<br>in this demo</span></div>
+          <div id="demo-latest" class="demo-latest" aria-live="polite">Choose a product to see the first recorded event.</div>
+          <div class="demo-table-wrap"><table class="demo-log-table"><caption>Your demonstration click log</caption><thead><tr><th scope="col">#</th><th scope="col">Product code</th><th scope="col">Position</th><th scope="col">Price</th></tr></thead><tbody id="demo-events"><tr><td colspan="4" class="demo-empty">No clicks yet</td></tr></tbody></table></div>
+          <div class="demo-actions"><button type="button" id="demo-download" disabled>Download CSV ↓</button><button type="button" id="demo-reset" disabled>Reset ↻</button></div>
+          <p class="demo-privacy"><strong>Privacy:</strong> This demonstration runs entirely in your browser. Your demo clicks are not uploaded, saved or mixed into the research dataset. Refreshing resets them.</p>
+        </aside>
+      </div>
+      <div class="demo-takeaway"><span aria-hidden="true">↗</span><p><strong>Now compare the two experiences.</strong> You chose a product; the event log knows a code, a price, and a position. It does not know what you considered without clicking, whether you liked the product, or why you made your choice.</p></div>
     </section>
     <section id="explore" class="section chapter alt">
       <div class="section-tag">CHAPTER 04 / THE WIDER PATTERN</div><h2>Where did <em>recorded clicks</em> happen?</h2>
