@@ -29,3 +29,12 @@
 .two-views-next a{color:#554078}
 @media(max-width:720px){.maya-compare-link{flex-direction:column;align-items:flex-start}.maya-compare-link a{width:100%;text-align:center}.trail-item:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.trail-item{transition:none}}
+
+/* Release-navigation banner: visible immediately above the story. */
+.site-update{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;padding:12px clamp(24px,5vw,90px);background:#ece6f5;color:#362c49;border-bottom:1px solid #c9b9e0;font-size:.81rem;line-height:1.4}
+.site-update strong{font-size:.71rem;letter-spacing:.12em;margin-right:7px}
+.site-update-links{display:flex;gap:10px;flex-wrap:wrap}
+.site-update-links a{display:inline-flex;align-items:center;border-radius:4px;background:#fffdfd;padding:8px 11px;text-decoration:none;font-size:.75rem;font-weight:700;border:1px solid #d2c8e4}
+.site-update-links a:hover{background:#3e3155;color:white}
+#maya-trail,#try,#explore{scroll-margin-top:100px}
+@media(max-width:700px){.site-update{align-items:flex-start}.site-update-links{width:100%}.site-update-links a{flex:1;justify-content:center;text-align:center}}

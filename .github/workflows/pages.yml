@@ -52,3 +52,6 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Check the published page has the current version
+        continue-on-error: true
+        run: python -m scripts.check_live_site

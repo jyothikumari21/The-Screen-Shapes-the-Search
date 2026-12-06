@@ -83,3 +83,12 @@ test('historical session cards are selectable buttons with working step controls
   assert.equal(ids['maya-progress-label'].textContent,'Recorded click 1 of 3');
   assert.equal(ids['maya-previous'].disabled,true);
 });
+
+test('published page contains an obvious comparison shortcut and cache-busted assets',()=>{
+  const html=fs.readFileSync('docs/index.html','utf8');
+  assert.match(html,/data-site-version="2026-12-06-maya-clicks"/);
+  assert.match(html,/Open interactive comparison/);
+  assert.match(html,/id="maya-trail"/);
+  assert.match(html,/id="try"/);
+  assert.match(html,/site\.js\?v=2026-12-06-maya-clicks/);
+});
