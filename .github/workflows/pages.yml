@@ -38,6 +38,7 @@ jobs:
       - name: Check reproducible analytics and website scripts
         run: |
           python -m pytest -q
+          python -m scripts.validate_notebooks
           node --check docs/site.js
           node --check docs/demo.js
           node --check docs/insights.js
