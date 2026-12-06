@@ -67,3 +67,16 @@ The numbers are calculated from original downloaded rows. The website never hard
 ## Next development stage
 
 After confirming the workflow, we will review data-quality checks, compare monthly trends, examine transitions between clicks, and expand the explanation of each original storyboard frame.
+
+## Hands-on interactive demo: what you see vs. what the data records
+
+**Start here:** [Try a click on the live website](https://jyothikumari21.github.io/The-Screen-Shapes-the-Search/#try).
+
+1. Click **Soft-knit top** (position 1). The demo uses `docs/index.html` for the product button and its labelled metadata.
+2. Open [`docs/demo.js`](../docs/demo.js) in GitHub. The browser listens for the click; `demoEvent(button)` creates an **illustrative** row with position, product code, category, colour, price, order and a local demo session ID.
+3. The `render()` function updates the visible count, event table and latest-event panel. Clicking twice creates two rows, just as two recorded click events would.
+4. **Download CSV** creates a file on your device from the local event list; nothing is uploaded to the website.
+5. **Reset** empties the event list. Refreshing also clears it.
+6. Open [`docs/demo.css`](../docs/demo.css) to see how the responsive store and event-panel design is styled.
+
+**Important distinction:** the six sample products are invented to teach the concept. They are not records from the UCI clickstream dataset. Maya's session (18817) and the aggregated research charts are separate and based on the real historical source.
