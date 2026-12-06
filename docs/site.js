@@ -122,34 +122,11 @@ function enableMayaStepper(data) {
     bar.style.width = ((active + 1) / steps.length * 100).toFixed(1) + '%';
     const item = steps[active];
     const price = item.price === null || !Number.isFinite(Number(item.price)) ?
-      'price not recorded' : '
-  try {
-    const response = await fetch('./data/summary.json',{cache:'no-cache'});
-    if (!response.ok) throw new Error('Summary data file is not published yet (HTTP '+response.status+').');
-    dataset = await response.json();
-    if (!dataset || !Array.isArray(dataset.counts)) throw new Error('Summary format is invalid.');
-    for (const m of dataset.months) option($('month'),m,monthNames[m] || 'Month '+m);
-    for (const c of dataset.categories) option($('category'),c,'Category '+c);
-    $('month').addEventListener('change',renderChart);
-    $('category').addEventListener('change',renderChart);
-    renderTrail(dataset);
-    enableMayaStepper(dataset);
-    renderChart();
-    renderSessionLengths(dataset);
-  } catch (error) {
-    const msg = 'Real-data visualization is unavailable: '+error.message
-      +' The GitHub Actions build must complete successfully before the charts appear.';
-    $('session-state').textContent = msg;
-    $('chart-state').textContent = msg;
-    $('session-chart-state').textContent = msg;
-  }
-}
-main();
- + Number(item.price).toFixed(2);
+      'price not recorded' : '$' + Number(item.price).toFixed(2);
     details.textContent = 'Click ' + item.order + ' · Product code ' +
       (item.model || 'unavailable') + ' · Category code ' + item.category +
       ' · ' + (item.position || 'position unknown') + ' · ' + price +
-      '. These fields describe a recorded event, not the shopper’s thoughts.';
+      '. This is a recorded event, not evidence of the shopper\'s thoughts.';
   }
   previous.addEventListener('click', () => { if (active > 0) { active--; showStep(); } });
   next.addEventListener('click', () => { if (active < steps.length - 1) { active++; showStep(); } });
@@ -167,6 +144,7 @@ async function main() {
     $('month').addEventListener('change',renderChart);
     $('category').addEventListener('change',renderChart);
     renderTrail(dataset);
+    enableMayaStepper(dataset);
     renderChart();
     renderSessionLengths(dataset);
   } catch (error) {
