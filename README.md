@@ -8,11 +8,11 @@ This repository turns the original storyboard into a reproducible, public GitHub
 
 ## 🌐 Project website
 
-After GitHub Pages has been enabled, the website will be published at:
+**Live website:** [The Screen Shapes the Search](https://jyothikumari21.github.io/The-Screen-Shapes-the-Search/)
 
-https://jyothikumari21.github.io/The-Screen-Shapes-the-Search/
+**Deployment status:** Successfully published through GitHub Pages on December 6, 2026. [See the successful deployment workflow](https://github.com/jyothikumari21/The-Screen-Shapes-the-Search/actions/runs/47679805482).
 
-The URL above is the intended address, **not yet confirmed as deployed**.
+The GitHub deployment has been confirmed. The website's visual layout and browser interactions should still be checked separately.
 
 ## The project in five steps
 
