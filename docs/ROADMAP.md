@@ -8,6 +8,8 @@
 
 ## Phase 2 — GitHub-only website
 - [x] Design static HTML/CSS/JavaScript story
+- [x] Add a browser-only interactive shopper-versus-data demonstration (clearly labelled illustrative)
+- [ ] Test the new lab's keyboard access, reset/CSV controls and mobile layout in a real browser
 - [x] Implement interactive screen-position charts that read generated JSON
 - [x] Create Python summary builder and GitHub Actions publishing workflow
 - [ ] Enable GitHub Pages source in repository Settings
