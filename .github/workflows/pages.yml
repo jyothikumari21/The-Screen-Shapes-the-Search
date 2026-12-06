@@ -42,6 +42,7 @@ jobs:
           node --check docs/site.js
           node --check docs/demo.js
           node --check docs/insights.js
+          node --test tests/frontend_navigation.test.cjs
       - name: Generate real-data summaries from the official UCI dataset
         run: python -m scripts.build_site_data
       - name: Upload the static website and generated data

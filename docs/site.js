@@ -26,12 +26,144 @@ function renderTrail(data) {
   }
   $('session-state').textContent = 'Anonymous session 18817 · ' + data.maya_session.length + ' recorded product clicks';
   for (const click of data.maya_session) {
-    const card = element('article','trail-item');
+    const card = element('button','trail-item');
+    card.type = 'button';
+    card.setAttribute('aria-label', 'Show recorded click ' + click.order +
+      ' for product ' + (click.model || 'unknown'));
     card.appendChild(element('span','index','CLICK ' + click.order));
-    card.appendChild(element('h3','',click.model || 'Product code unavailable'));
-    card.appendChild(element('p','','Position: ' + (click.position || 'not recorded')));
-    card.appendChild(element('p','','Category code: ' + click.category));
-    card.appendChild(element('p','','Price: ' + (click.price === null ? 'not recorded' : '$' + click.price.toFixed(2))));
+    card.appendChild(element('span','trail-model',click.model || 'Product code unavailable'));
+    card.appendChild(element('span','trail-meta','Position: ' + (click.position || 'not recorded')));
+    card.appendChild(element('span','trail-meta','Category code: ' + click.category));
+    card.appendChild(element('span','trail-meta','Price: ' +
+      (click.price === null ? 'not recorded' : '
+}
+function renderChart() {
+  if (!dataset) return;
+  const month = $('month').value;
+  const category = $('category').value;
+  const rows = dataset.counts.filter((r) => (month === 'all' || String(r.month) === month)
+    && (category === 'all' || String(r.category) === category));
+  const counts = labels.map((_,i) => rows.filter(r => Number(r.location) === i+1)
+    .reduce((sum,r) => sum + Number(r.clicks), 0));
+  const total = counts.reduce((a,b)=>a+b,0);
+  const shares = counts.map(n => total ? 100*n/total : 0);
+  $('n-clicks').textContent = number.format(total);
+  $('n-sessions').textContent = number.format(dataset.total_sessions);
+  $('n-share').textContent = total ? Math.max(...shares).toFixed(1)+'%' : '—';
+  $('chart-state').textContent = total ?
+    'Share of recorded product clicks in the selected data. These percentages are not click-through rates.' :
+    'No recorded clicks match these filters.';
+  const grid = $('screen-grid');
+  const bars = $('position-bars');
+  grid.replaceChildren(); bars.replaceChildren();
+  for (let i=0;i<6;i++) {
+    const cell = element('div','screen-cell');
+    cell.style.backgroundColor = 'rgba(119,113,181,'+(0.08 + shares[i]/100*0.62)+')';
+    cell.appendChild(element('small','',labels[i]));
+    cell.appendChild(element('strong','',shares[i].toFixed(1)+'%'));
+    grid.appendChild(cell);
+    const line = element('div','barline');
+    line.appendChild(element('span','',labels[i]));
+    const track = element('div','track');
+    const fill = element('div','fill');
+    fill.style.width = shares[i].toFixed(2)+'%';
+    track.appendChild(fill); line.appendChild(track);
+    line.appendChild(element('strong','',number.format(counts[i])));
+    bars.appendChild(line);
+  }
+}
+function renderSessionLengths(data) {
+  const state = $('session-chart-state');
+  const chart = $('session-length-bars');
+  const stats = data.session_lengths;
+  chart.replaceChildren();
+  if (!stats || !Array.isArray(stats.bins) || !stats.sessions) {
+    state.textContent = 'Real-data session-length results are not available in this build.';
+    return;
+  }
+  state.textContent = 'Across ' + number.format(stats.sessions) +
+    ' anonymous sessions in the full dataset (not affected by the filters above).';
+  $('session-average').textContent = Number(stats.mean_clicks).toFixed(2);
+  $('session-median').textContent = number.format(stats.median_clicks);
+  $('session-max').textContent = number.format(stats.max_clicks);
+
+  for (const bin of stats.bins) {
+    const count = Number(bin.sessions);
+    const pct = (count / stats.sessions) * 100;
+    const line = element('div', 'session-bar-row');
+    line.appendChild(element('span', 'session-bar-label',
+      bin.label + (bin.label === '1' ? ' click' : ' clicks')));
+    const track = element('div', 'session-track');
+    const fill = element('div', 'session-fill');
+    fill.style.width = pct.toFixed(2) + '%';
+    track.appendChild(fill);
+    line.appendChild(track);
+    line.appendChild(element('span', 'session-bar-value',
+      pct.toFixed(1) + '% · ' + number.format(count)));
+    chart.appendChild(line);
+  }
+}
+
+function enableMayaStepper(data) {
+  const steps = data.maya_session || [];
+  const cards = Array.from(document.querySelectorAll('#click-trail .trail-item'));
+  const previous = $('maya-previous'), next = $('maya-next');
+  const label = $('maya-progress-label'), bar = $('maya-progress-fill');
+  const details = $('maya-active-detail');
+  if (!steps.length || !cards.length || !previous || !next) return;
+  let active = 0;
+  function showStep() {
+    cards.forEach((card, i) => {
+      const selected = i === active;
+      card.classList.toggle('maya-current', selected);
+      card.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      if (selected) card.setAttribute('aria-current', 'step');
+      else card.removeAttribute('aria-current');
+    });
+    previous.disabled = active === 0;
+    next.disabled = active === steps.length - 1;
+    label.textContent = 'Recorded click ' + (active + 1) + ' of ' + steps.length;
+    bar.style.width = ((active + 1) / steps.length * 100).toFixed(1) + '%';
+    const item = steps[active];
+    const price = item.price === null || !Number.isFinite(Number(item.price)) ?
+      'price not recorded' : '$' + Number(item.price).toFixed(2);
+    details.textContent = 'Click ' + item.order + ' · Product code ' +
+      (item.model || 'unavailable') + ' · Category code ' + item.category +
+      ' · ' + (item.position || 'position unknown') + ' · ' + price +
+      '. This is a recorded event, not evidence of the shopper\'s thoughts.';
+  }
+  cards.forEach((card, index) => {
+    card.addEventListener('click', () => { active = index; showStep(); });
+  });
+  previous.addEventListener('click', () => { if (active > 0) { active--; showStep(); } });
+  next.addEventListener('click', () => { if (active < steps.length - 1) { active++; showStep(); } });
+  showStep();
+}
+
+async function main() {
+  try {
+    const response = await fetch('./data/summary.json',{cache:'no-cache'});
+    if (!response.ok) throw new Error('Summary data file is not published yet (HTTP '+response.status+').');
+    dataset = await response.json();
+    if (!dataset || !Array.isArray(dataset.counts)) throw new Error('Summary format is invalid.');
+    for (const m of dataset.months) option($('month'),m,monthNames[m] || 'Month '+m);
+    for (const c of dataset.categories) option($('category'),c,'Category '+c);
+    $('month').addEventListener('change',renderChart);
+    $('category').addEventListener('change',renderChart);
+    renderTrail(dataset);
+    enableMayaStepper(dataset);
+    renderChart();
+    renderSessionLengths(dataset);
+  } catch (error) {
+    const msg = 'Real-data visualization is unavailable: '+error.message
+      +' The GitHub Actions build must complete successfully before the charts appear.';
+    $('session-state').textContent = msg;
+    $('chart-state').textContent = msg;
+    $('session-chart-state').textContent = msg;
+  }
+}
+main();
+ + click.price.toFixed(2))));
     out.appendChild(card);
   }
 }

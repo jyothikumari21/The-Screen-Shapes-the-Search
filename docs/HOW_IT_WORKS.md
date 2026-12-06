@@ -92,3 +92,9 @@ This is **authentic descriptive analytics**, unlike the fictional shopping demon
 ## Where to learn the complete project
 
 Open [LEARN_THE_PROJECT.md](LEARN_THE_PROJECT.md) for a full sequence of lessons covering the repository, real UCI data, Python loader, basic and advanced analytics, JavaScript/CSS/HTML, GitHub Actions, data limitations and interview explanations. Practice in [Notebook 02](../notebooks/02_clickstream_analytics.ipynb), then read the [business case study](CASE_STUDY.md) and [data dictionary](DATA_DICTIONARY.md).
+
+## Choosing Maya's six recorded clicks and comparing experiences
+
+The historical [Maya click trail](https://jyothikumari21.github.io/The-Screen-Shapes-the-Search/#maya-trail) contains six **clickable selector cards**, with one product code and screen position each. Click any card to inspect that original recorded event; **Previous/Next** moves sequentially. A selected card has `aria-pressed="true"`, so keyboard and screen-reader visitors can identify it. These controls navigate a recorded historical sequence; they do not make new research observations.
+
+To **compare what a shopper sees versus what an analytics system records**, open the separate [illustrative shop and event-log experience](https://jyothikumari21.github.io/The-Screen-Shapes-the-Search/#try). Click a fictional product on the left; its demo event appears on the right. To **compare real historical clicks across screen positions**, use the [six-position filtered chart](https://jyothikumari21.github.io/The-Screen-Shapes-the-Search/#explore). The demonstration does not add rows to the UCI source.

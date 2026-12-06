@@ -23,3 +23,4 @@ jobs:
           node --check docs/site.js
           node --check docs/demo.js
           node --check docs/insights.js
+          node --test tests/frontend_navigation.test.cjs

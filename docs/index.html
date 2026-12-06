@@ -51,10 +51,11 @@
       <div class="split"><div><p class="bodybig">Maya opens an online clothing store. She browses. She compares. She clicks.</p><p>Her name and perspective are part of our storytelling. Her click sequence comes from a real anonymous session, <strong>18817</strong>, in the historical dataset.</p><p class="note">We cannot know her thoughts, all the items she saw, or whether she purchased anything.</p></div>
       <div class="story-card"><div class="story-icon" aria-hidden="true">◌</div><p class="card-kicker">THE SHOPPING JOURNEY</p><h3>From a person's choices to rows in a dataset</h3><p>Every recorded click contains a piece of the interaction — never the whole experience.</p></div></div>
     </section>
-    <section class="section chapter alt">
+    <section id="maya-trail" class="section chapter alt">
       <div class="section-tag">CHAPTER 02 / THE TRAIL</div>
       <h2>Six clicks. <em>One session.</em></h2>
       <p class="intro">The original storyboard followed six recorded interactions. Below, those clicks are reconstructed in the order they were logged.</p>
+      <p class="maya-instruction">Choose any of the six click cards directly, or use <strong>Previous click</strong> and <strong>Next click</strong> to follow the real recorded sequence.</p>
       <div id="session-state" class="status" role="status">Loading the official dataset summary…</div>
       <div class="maya-stepper" aria-label="Step through Maya's observed clicks">
         <button id="maya-previous" type="button" disabled>← Previous click</button>
@@ -67,6 +68,10 @@
       <div id="maya-active-detail" class="maya-active-detail" aria-live="polite">An anonymous click sequence, not a reconstruction of what this person saw or intended.</div>
       <div id="click-trail" class="trail" aria-label="Recorded click sequence"></div>
       <p class="small dim">Product codes, click order and prices come from the dataset. This is not a replay of the original website.</p>
+      <div class="maya-compare-link">
+        <div><strong>Want to compare a shopping screen with the data behind it?</strong><p>The six cards above are historical recorded clicks. The next interactive lab is a separate fictional store where you can click products and observe the events recorded.</p></div>
+        <a href="#try">Open the interactive comparison ↓</a>
+      </div>
     </section>
     <section class="section chapter">
       <div class="section-tag">CHAPTER 03 / TWO VIEWS</div>
@@ -75,6 +80,7 @@
         <article><div class="view-tag">WHAT MAYA MIGHT EXPERIENCE</div><h3>The visible store</h3><p>Product pictures, style, colour, placement and price — all interpreted in a moment.</p><div class="preview-box">A designed shopping interface<br><span>what is noticed is unknown</span></div></article>
         <article><div class="view-tag">WHAT THE DATA ACTUALLY RECORDS</div><h3>The clickstream</h3><p>Session ID, click order, product code, category, colour, screen location and price.</p><div class="code-box"><span>session_id</span> 18817<br><span>order</span> click sequence<br><span>location</span> 1 to 6<br><span>price</span> USD</div></article>
       </div>
+      <p class="two-views-next">Try it yourself: <a href="#try">shop on the left and watch the corresponding event data appear on the right ↓</a></p>
     </section>
     <section id="try" class="section chapter interactive-chapter">
       <div class="section-tag">INTERACTIVE LAB / TRY IT YOURSELF</div>

@@ -11,3 +11,21 @@
 .trail-item.maya-current .index{color:#4e3a86}
 @media(max-width:600px){.maya-stepper{gap:8px;padding:12px}.maya-stepper button{flex:1;font-size:.73rem;padding:10px}.maya-step-progress{order:-1;flex:0 0 100%}}
 @media(prefers-reduced-motion:reduce){.maya-progress-track>span{transition:none}}
+
+/* Each genuine recorded click can now be selected directly by mouse, touch or keyboard. */
+.trail-item{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer;border-radius:4px;transition:background-color .16s,box-shadow .16s,transform .16s}
+.trail-item:hover{background:#f3edf9;transform:translateY(-2px)}
+.trail-item:focus-visible{outline:3px solid #6b5098;outline-offset:3px}
+.trail-item .trail-model{display:block;font:500 1.4rem/1.2 'Playfair Display',serif;margin:16px 0 8px;overflow-wrap:anywhere}
+.trail-item .trail-meta{display:block;font-size:.78rem;line-height:1.45}
+.trail-item[aria-pressed="true"]{border-color:#806cac;background:#eee9f5;box-shadow:0 8px 18px #3c305017}
+.maya-instruction{font-size:.95rem;color:#675a72;max-width:82ch;margin-bottom:5px}
+.maya-compare-link{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:21px 24px;background:#fffdfb;border-left:4px solid #806cac;margin-top:29px}
+.maya-compare-link strong{font-size:.95rem}
+.maya-compare-link p{font-size:.82rem;color:#6d646f;margin:7px 0 0;max-width:70ch}
+.maya-compare-link a{flex-shrink:0;background:#2c2737;color:#fff;padding:13px 16px;text-decoration:none;font-size:.8rem;font-weight:700;border-radius:4px}
+.maya-compare-link a:hover{background:#68538d;color:white}
+.two-views-next{margin:25px 0 0;font-size:.91rem;font-weight:600}
+.two-views-next a{color:#554078}
+@media(max-width:720px){.maya-compare-link{flex-direction:column;align-items:flex-start}.maya-compare-link a{width:100%;text-align:center}.trail-item:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.trail-item{transition:none}}
