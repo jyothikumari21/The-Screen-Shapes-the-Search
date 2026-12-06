@@ -33,3 +33,9 @@ A better test of the effect of product positioning would capture impression-leve
 The website's **Try a click** lab is a fictional browser-only mini-store with six illustrative products, prices and categories. It demonstrates the difference between a user-visible product and an event record. Every click creates a local `DEMO-LOCAL` session event with click order, product code, category, colour, screen position, price and page number. The website never saves or uploads those clicks and never joins them to the UCI dataset. Visitors may explicitly download their own demonstration log as a CSV file. Refreshing clears the local session.
 
 The real Maya sequence and published analysis remain grounded in the UCI dataset. Do not present the demonstration click events as observed results, 2008 inventory, an original website reconstruction, or evidence of shopper intentions.
+
+## Session-length analysis
+
+For each nonmissing anonymous `session_id`, count the number of recorded product-click rows. The session-length distribution is grouped into **1**, **2**, **3–4**, **5–9**, **10–19**, and **20 or more** clicks; the bins are mutually exclusive and include all sessions with recorded clicks. The denominator for percentages is the number of distinct nonmissing session IDs across the **entire dataset**, not the previously selected month/category filters. Mean, median and maximum are calculated over those per-session counts.
+
+**Caution:** The dataset provides the sequence `order` and calendar dates but not precise time-of-day stamps for each click. Thus this analysis is not a measure of elapsed browsing time, engagement quality, purchases or unique people. A session ID denotes an anonymous recorded session, not verified identity. The on-page filters for screen-position analysis **do not change** this separate, full-dataset session-length chart.
