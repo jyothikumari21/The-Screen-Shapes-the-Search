@@ -23,3 +23,25 @@ def test_parse_csv():
     header = ";".join("x" + str(i) for i in range(14))
     df = parse_csv((header + "\n" + ";".join(row) + "\n").encode())
     assert df.loc[0, "position_name"] == "Bottom right"
+
+
+def test_session_length_bins_are_disjoint_and_complete():
+    from src.analysis import session_length_distribution
+    # Fixture counts: one session with one click, one with two,
+    # one with four, and one with twenty. Not research findings.
+    df = pd.DataFrame({"session_id": [1] + [2] * 2 + [3] * 4 + [4] * 20})
+    out = session_length_distribution(df)
+    assert out["sessions"] == 4
+    assert [item["sessions"] for item in out["bins"]] == [1, 1, 1, 0, 0, 1]
+    assert sum(item["sessions"] for item in out["bins"]) == 4
+    assert out["median_clicks"] == 3
+    assert out["max_clicks"] == 20
+    assert out["mean_clicks"] == 6.75
+
+
+def test_session_length_handles_empty_dataframe():
+    from src.analysis import session_length_distribution
+    out = session_length_distribution(pd.DataFrame({"session_id": []}))
+    assert out["sessions"] == 0
+    assert out["mean_clicks"] is None
+    assert all(item["sessions"] == 0 for item in out["bins"])
