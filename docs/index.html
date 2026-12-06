@@ -8,6 +8,7 @@
   <title>The Screen Shapes the Search · Clickstream & UX</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="sessions.css">
   <script src="site.js" defer></script>
   <script src="demo.js" defer></script>
 </head>
@@ -15,7 +16,7 @@
   <a href="#main" class="skip">Skip to content</a>
   <header class="topbar">
     <a href="#top" class="brand"><span class="logo">S<span>↗</span></span><span>THE SCREEN SHAPES THE SEARCH</span></a>
-    <nav aria-label="Main navigation"><a href="#journey">The journey</a><a href="#try">Try a click</a><a href="#explore">Explore data</a><a href="#methods">Methods</a><a href="https://github.com/jyothikumari21/The-Screen-Shapes-the-Search">GitHub ↗</a></nav>
+    <nav aria-label="Main navigation"><a href="#journey">The journey</a><a href="#try">Try a click</a><a href="#explore">Explore data</a><a href="#sessions">Sessions</a><a href="#methods">Methods</a><a href="https://github.com/jyothikumari21/The-Screen-Shapes-the-Search">GitHub ↗</a></nav>
   </header>
   <main id="main">
     <section id="top" class="hero section">
@@ -123,6 +124,25 @@
         <div id="position-bars" class="bars" aria-label="Screen position click shares"></div>
       </div>
       <div class="warning"><strong>Important:</strong> a larger share of recorded clicks does not mean a better placement or a higher click-through rate. The data contains no complete record of product impressions or ignored items.</div>
+    </section>
+    <section id="sessions" class="section chapter session-chapter">
+      <div class="section-tag">ANALYTICS LAB / BEYOND ONE SESSION</div>
+      <h2>How many clicks in <em>one journey?</em></h2>
+      <p class="intro">Some shopping sessions contain just one recorded click. Others contain many. Use this chart to see the distribution of <strong>recorded product clicks per anonymous session</strong> in the historical UCI dataset.</p>
+      <div class="session-wrap">
+        <div class="session-stat-grid" aria-label="Full dataset session summary">
+          <div class="session-stat"><strong id="session-average">—</strong><span>AVERAGE CLICKS PER SESSION</span></div>
+          <div class="session-stat"><strong id="session-median">—</strong><span>MEDIAN CLICKS PER SESSION</span></div>
+          <div class="session-stat"><strong id="session-max">—</strong><span>MAXIMUM RECORDED CLICKS</span></div>
+        </div>
+        <div id="session-chart-state" class="status" role="status">Loading real session-length analysis…</div>
+        <div id="session-length-bars" class="session-bars" aria-label="Share of sessions grouped by their number of recorded clicks"></div>
+        <div class="session-key"><span class="session-key-mark"></span> Percentage of anonymous sessions, not a measure of time on site</div>
+        <div class="session-interpretation">
+          <div><h3>How to read this</h3><p>Each bar counts sessions containing a certain number of click records. The denominator is the number of distinct session IDs in the complete dataset.</p></div>
+          <div><h3>What it cannot tell us</h3><p>We have click order, but no precise time between clicks. More clicks do not necessarily imply stronger interest, more time spent, or a purchase.</p></div>
+        </div>
+      </div>
     </section>
     <section id="methods" class="section chapter">
       <div class="section-tag">CHAPTER 05 / WHAT WE CAN SAY</div><h2>Data can show <em>what happened.</em><br>Not always <em>why.</em></h2>
