@@ -17,6 +17,7 @@
 - [ ] Verify published website, filters, Maya's session and mobile layout
 
 ## Phase 3 — Analytical depth
+- [x] Add real-data session-length distribution and summary statistics with fixture-based tests
 - [ ] Audit session ordering, missingness and location coding
 - [ ] Explore click transitions between product categories
 - [ ] Add descriptive comparisons by month and product category
