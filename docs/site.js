@@ -70,6 +70,38 @@ function renderChart() {
     bars.appendChild(line);
   }
 }
+function renderSessionLengths(data) {
+  const state = $('session-chart-state');
+  const chart = $('session-length-bars');
+  const stats = data.session_lengths;
+  chart.replaceChildren();
+  if (!stats || !Array.isArray(stats.bins) || !stats.sessions) {
+    state.textContent = 'Real-data session-length results are not available in this build.';
+    return;
+  }
+  state.textContent = 'Across ' + number.format(stats.sessions) +
+    ' anonymous sessions in the full dataset (not affected by the filters above).';
+  $('session-average').textContent = Number(stats.mean_clicks).toFixed(2);
+  $('session-median').textContent = number.format(stats.median_clicks);
+  $('session-max').textContent = number.format(stats.max_clicks);
+
+  for (const bin of stats.bins) {
+    const count = Number(bin.sessions);
+    const pct = (count / stats.sessions) * 100;
+    const line = element('div', 'session-bar-row');
+    line.appendChild(element('span', 'session-bar-label',
+      bin.label + (bin.label === '1' ? ' click' : ' clicks')));
+    const track = element('div', 'session-track');
+    const fill = element('div', 'session-fill');
+    fill.style.width = pct.toFixed(2) + '%';
+    track.appendChild(fill);
+    line.appendChild(track);
+    line.appendChild(element('span', 'session-bar-value',
+      pct.toFixed(1) + '% · ' + number.format(count)));
+    chart.appendChild(line);
+  }
+}
+
 async function main() {
   try {
     const response = await fetch('./data/summary.json',{cache:'no-cache'});
@@ -82,11 +114,13 @@ async function main() {
     $('category').addEventListener('change',renderChart);
     renderTrail(dataset);
     renderChart();
+    renderSessionLengths(dataset);
   } catch (error) {
     const msg = 'Real-data visualization is unavailable: '+error.message
       +' The GitHub Actions build must complete successfully before the charts appear.';
     $('session-state').textContent = msg;
     $('chart-state').textContent = msg;
+    $('session-chart-state').textContent = msg;
   }
 }
 main();
