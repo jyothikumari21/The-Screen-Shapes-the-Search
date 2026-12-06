@@ -80,3 +80,11 @@ After confirming the workflow, we will review data-quality checks, compare month
 6. Open [`docs/demo.css`](../docs/demo.css) to see how the responsive store and event-panel design is styled.
 
 **Important distinction:** the six sample products are invented to teach the concept. They are not records from the UCI clickstream dataset. Maya's session (18817) and the aggregated research charts are separate and based on the real historical source.
+
+## Session-length distribution (Phase 2)
+
+This is **authentic descriptive analytics**, unlike the fictional shopping demonstration. The UCI data provides a `session_id` and a separate row for each product click. [`src/analysis.py`](../src/analysis.py) groups rows by session and calculates the number of clicks per session. We divide sessions into six exclusive ranges: 1, 2, 3–4, 5–9, 10–19, and 20+ clicks.
+
+[`scripts/build_site_data.py`](../scripts/build_site_data.py) includes these aggregate counts in the JSON output. [`docs/site.js`](../docs/site.js) calculates the share of sessions in each range and displays the chart in the [Session length section](https://jyothikumari21.github.io/The-Screen-Shapes-the-Search/#sessions). The chart is for **all recorded sessions**, and is intentionally unaffected by the month/category filters above it.
+
+**Practice question:** If a session has 6 rows, which bin does it belong to? Answer: **5–9 clicks**. This does not mean the user spent 6 minutes on the website.
