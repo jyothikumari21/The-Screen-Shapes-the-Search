@@ -6,7 +6,11 @@
 
 This repository turns the original storyboard into a reproducible, public GitHub Pages data story. **No Streamlit account or server is needed.** Python is run by GitHub Actions, and a static website displays the results.
 
-### New: interactive clickstream lab
+### New: session-length analysis
+
+The [**Session length**](https://jyothikumari21.github.io/The-Screen-Shapes-the-Search/#sessions) chapter calculates the distribution of recorded product clicks per anonymous session from the real UCI source. It shows six distinct click-count ranges (1, 2, 3–4, 5–9, 10–19, 20+) and the mean, median and maximum click count. **Session length here means a count of clicks, not elapsed time.** This full-dataset result is not affected by the screen-position filters.
+
+### Interactive clickstream lab
 
 Open the [**Try a click — What you see vs. what the data records**](https://jyothikumari21.github.io/The-Screen-Shapes-the-Search/#try) section. Click one of six fictional products to watch a structured event appear, inspect the click sequence, reset it or download your local demonstration as CSV. **All sample products, prices and your interactions are illustrative and remain in your browser; they are not historical UCI findings and are not uploaded or tracked.** The separate Maya session and analytics charts use the original dataset.
 
