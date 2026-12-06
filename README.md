@@ -6,7 +6,13 @@
 
 This repository turns the original storyboard into a reproducible, public GitHub Pages data story. **No Streamlit account or server is needed.** Python is run by GitHub Actions, and a static website displays the results.
 
-### New: session-length analysis
+### Explore the full portfolio case study
+
+The project now includes [**advanced analytics**](https://jyothikumari21.github.io/The-Screen-Shapes-the-Search/#patterns): monthly click counts, consecutive product-category clicks, clicked-product price ranges, page progression and data-quality checks. The computations are in [`src/insights.py`](src/insights.py) and use the original UCI records.
+
+**Start learning:** [**Complete step-by-step course**](docs/LEARN_THE_PROJECT.md) · [**Business case study**](docs/CASE_STUDY.md) · [**Data dictionary**](docs/DATA_DICTIONARY.md) · [**Analytics notebook 02**](notebooks/02_clickstream_analytics.ipynb).
+
+### Session-length analysis
 
 The [**Session length**](https://jyothikumari21.github.io/The-Screen-Shapes-the-Search/#sessions) chapter calculates the distribution of recorded product clicks per anonymous session from the real UCI source. It shows six distinct click-count ranges (1, 2, 3–4, 5–9, 10–19, 20+) and the mean, median and maximum click count. **Session length here means a count of clicks, not elapsed time.** This full-dataset result is not affected by the screen-position filters.
 
@@ -48,19 +54,22 @@ Raw data is **not** uploaded to this repository. When the publishing workflow ru
 | File | Meaning |
 |---|---|
 | `notebooks/01_understanding_the_data.ipynb` | Beginner-friendly walkthrough of the variables and core exploration |
+| `notebooks/02_clickstream_analytics.ipynb` | Advanced descriptive analysis, with exercises |
 | `src/data.py` | Retrieve and validate the genuine source CSV |
 | `src/analysis.py` | Convert click records to descriptive summaries |
+| `src/insights.py` | Monthly, price, page, category-transition and quality analysis |
 | `scripts/build_site_data.py` | Prepare aggregate JSON for the website |
 | `docs/index.html` | The story's text and structure |
 | `docs/style.css` | The website's visual design |
 | `docs/site.js` | Loads the real-data JSON and updates charts when filters change |
+| `docs/insights.js` and `docs/insights.css` | Extended analytics charts and design |
 | `docs/demo.js` | Browser-only demonstration: creates click events, reset and CSV download |
 | `docs/demo.css` | Styles the interactive demonstration |
 | `.github/workflows/pages.yml` | Automates build and publication |
 | `docs/METHODOLOGY.md` | Data limitations and decisions |
 | `docs/ROADMAP.md` | Improvements still to complete |
 
-See [HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) for a line-by-line learning path.
+See [LEARN_THE_PROJECT.md](docs/LEARN_THE_PROJECT.md) for a full beginner-to-portfolio course, and [HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md) for a concise workflow guide.
 
 ## Source and research limitations
 

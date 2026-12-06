@@ -39,3 +39,15 @@ The real Maya sequence and published analysis remain grounded in the UCI dataset
 For each nonmissing anonymous `session_id`, count the number of recorded product-click rows. The session-length distribution is grouped into **1**, **2**, **3–4**, **5–9**, **10–19**, and **20 or more** clicks; the bins are mutually exclusive and include all sessions with recorded clicks. The denominator for percentages is the number of distinct nonmissing session IDs across the **entire dataset**, not the previously selected month/category filters. Mean, median and maximum are calculated over those per-session counts.
 
 **Caution:** The dataset provides the sequence `order` and calendar dates but not precise time-of-day stamps for each click. Thus this analysis is not a measure of elapsed browsing time, engagement quality, purchases or unique people. A session ID denotes an anonymous recorded session, not verified identity. The on-page filters for screen-position analysis **do not change** this separate, full-dataset session-length chart.
+
+## Additional descriptive analytics
+
+All new analytics are computed from the original historical click records via `src/insights.py`.
+
+- **Monthly activity:** Group records by source year/month; count clicked-product rows and distinct anonymous session IDs within each month. These are not measures of sales, exposure or demand.
+- **Category transitions:** Sort recorded clicks by anonymous session ID and click order, then count adjacent category-code pairs. Never join separate sessions. Exclude adjacent observations with equal recorded order because a directional sequence cannot be established. Percentages shown when selecting a category have the selected valid pairs as their denominator. The displayed top pairs may not account for the entire denominator.
+- **Clicked-product prices:** Count valid nonnegative prices (USD) in nonoverlapping fixed bins: below $25, $25–49.99, $50–74.99, $75–99.99, and $100 or above. No conclusions about unclicked products or customer spending.
+- **Page progression:** Count clicks whose source `page` field is a positive integer; do not interpret as page views or browsing duration.
+- **Data quality:** Show total click rows and distinct nonmissing session IDs, missing session IDs, missing recorded orders, missing or nonnumeric prices, unrecognized screen-location codes (including missing values), and missing/non-numeric page numbers. Quality counts do not themselves establish missingness mechanisms.
+
+The additional filters for month/category, category transitions, and monthly counts operate on their **own specifically identified source populations**. They are not assumed to share a denominator with session-length bars or price distributions. We do not perform hypothesis tests or causal inference on this observational click-only source.

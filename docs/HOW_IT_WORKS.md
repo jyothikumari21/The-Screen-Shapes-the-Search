@@ -88,3 +88,7 @@ This is **authentic descriptive analytics**, unlike the fictional shopping demon
 [`scripts/build_site_data.py`](../scripts/build_site_data.py) includes these aggregate counts in the JSON output. [`docs/site.js`](../docs/site.js) calculates the share of sessions in each range and displays the chart in the [Session length section](https://jyothikumari21.github.io/The-Screen-Shapes-the-Search/#sessions). The chart is for **all recorded sessions**, and is intentionally unaffected by the month/category filters above it.
 
 **Practice question:** If a session has 6 rows, which bin does it belong to? Answer: **5–9 clicks**. This does not mean the user spent 6 minutes on the website.
+
+## Where to learn the complete project
+
+Open [LEARN_THE_PROJECT.md](LEARN_THE_PROJECT.md) for a full sequence of lessons covering the repository, real UCI data, Python loader, basic and advanced analytics, JavaScript/CSS/HTML, GitHub Actions, data limitations and interview explanations. Practice in [Notebook 02](../notebooks/02_clickstream_analytics.ipynb), then read the [business case study](CASE_STUDY.md) and [data dictionary](DATA_DICTIONARY.md).
