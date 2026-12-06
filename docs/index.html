@@ -9,14 +9,16 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="demo.css">
   <link rel="stylesheet" href="sessions.css">
+  <link rel="stylesheet" href="insights.css">
   <script src="site.js" defer></script>
   <script src="demo.js" defer></script>
+  <script src="insights.js" defer></script>
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
   <header class="topbar">
     <a href="#top" class="brand"><span class="logo">S<span>↗</span></span><span>THE SCREEN SHAPES THE SEARCH</span></a>
-    <nav aria-label="Main navigation"><a href="#journey">The journey</a><a href="#try">Try a click</a><a href="#explore">Explore data</a><a href="#sessions">Sessions</a><a href="#methods">Methods</a><a href="https://github.com/jyothikumari21/The-Screen-Shapes-the-Search">GitHub ↗</a></nav>
+    <nav aria-label="Main navigation"><a href="#journey">The journey</a><a href="#try">Try a click</a><a href="#explore">Explore data</a><a href="#sessions">Sessions</a><a href="#patterns">Patterns</a><a href="#methods">Methods</a><a href="https://github.com/jyothikumari21/The-Screen-Shapes-the-Search">GitHub ↗</a></nav>
   </header>
   <main id="main">
     <section id="top" class="hero section">
@@ -142,6 +144,49 @@
           <div><h3>How to read this</h3><p>Each bar counts sessions containing a certain number of click records. The denominator is the number of distinct session IDs in the complete dataset.</p></div>
           <div><h3>What it cannot tell us</h3><p>We have click order, but no precise time between clicks. More clicks do not necessarily imply stronger interest, more time spent, or a purchase.</p></div>
         </div>
+      </div>
+    </section>
+    <section id="patterns" class="section chapter advanced-chapter">
+      <div class="section-tag">RESEARCH LAB / THE BROADER CLICKSTREAM</div>
+      <h2>There's more <em>behind every click.</em></h2>
+      <p class="intro">Explore four new lenses on the actual historical data: when clicks were recorded, which product categories were clicked consecutively, what prices appeared among clicked products, and how deep into the page sequence clicks occurred.</p>
+      <div id="insights-state" class="status" role="status">Loading new UCI analytics…</div>
+      <div class="insight-layout">
+        <article class="insight-panel insight-large">
+          <div class="insight-panel-head"><div><span class="panel-eyebrow">01 / TIME</span><h3>Clicks across months</h3></div><label class="insight-choice" for="monthly-view">MEASURE<select id="monthly-view"><option value="clicks">Recorded clicks</option><option value="sessions">Distinct sessions</option></select></label></div>
+          <p>A simple comparison of monthly observed activity, without assuming it reflects demand or conversions.</p>
+          <div id="insight-monthly" class="insight-bars"></div>
+        </article>
+        <article class="insight-panel insight-large">
+          <div class="insight-panel-head"><div><span class="panel-eyebrow">02 / NAVIGATION</span><h3>From one category to the next</h3></div><label class="insight-choice" for="transition-origin">FROM CATEGORY<select id="transition-origin"><option value="all">All categories</option></select></label></div>
+          <p>Pairs of consecutive recorded product clicks inside the same anonymous session. Categories are identified by the source's codes.</p>
+          <div id="insight-transitions" class="insight-bars"></div>
+          <p class="insight-footnote" id="insight-transition-note"></p>
+        </article>
+        <article class="insight-panel">
+          <div class="insight-panel-head"><div><span class="panel-eyebrow">03 / PRICES</span><h3>Prices of clicked products</h3></div></div>
+          <p>Observed product-click prices in USD. This is not the distribution of every product listed for sale.</p>
+          <div id="insight-prices" class="insight-bars"></div>
+        </article>
+        <article class="insight-panel">
+          <div class="insight-panel-head"><div><span class="panel-eyebrow">04 / PAGE PROGRESSION</span><h3>Which pages held clicks?</h3></div></div>
+          <p>Clicks grouped by the source's recorded page number. These are not total page views.</p>
+          <div id="insight-pages" class="insight-bars"></div>
+        </article>
+      </div>
+      <div class="research-quality">
+        <div><span class="panel-eyebrow">TRANSPARENT METHODS</span><h3>Data quality, in plain sight</h3><p>Real analysis includes checking incomplete or unexpected values before interpreting any pattern.</p></div>
+        <div id="insight-quality" class="quality-grid" aria-label="Source data quality checks"></div>
+      </div>
+      <div class="research-ideas">
+        <span class="panel-eyebrow">SO WHAT?</span>
+        <h3>What an e-commerce team could investigate next</h3>
+        <div class="research-ideas-grid">
+          <div><strong>Measure product exposure</strong><p>Record which products were displayed, not just clicked, to calculate meaningful click-through rates.</p></div>
+          <div><strong>Investigate paths</strong><p>Compare frequent observed category-to-category click sequences with user interviews and navigation testing.</p></div>
+          <div><strong>Test layout changes</strong><p>Randomize product placement where appropriate and observe exposure, clicks and purchases with clear guardrails.</p></div>
+        </div>
+        <p class="insight-disclaimer">These are proposed next steps, not conclusions that any particular design change will improve sales.</p>
       </div>
     </section>
     <section id="methods" class="section chapter">

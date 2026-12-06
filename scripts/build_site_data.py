@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 from src.analysis import session_clicks, session_length_distribution
+from src.insights import build_insights
 from src.data import load_data, POSITIONS
 
 OUTPUT = Path("docs/data/summary.json")
@@ -55,6 +56,7 @@ def build_summary(df):
         "counts": counts,
         "maya_session": maya,
         "session_lengths": session_length_distribution(df),
+        "insights": build_insights(df),
     }
 
 def main():

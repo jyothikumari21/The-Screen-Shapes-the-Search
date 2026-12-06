@@ -35,6 +35,12 @@ jobs:
           python-version: '3.11'
       - name: Install analysis dependencies
         run: python -m pip install -r requirements.txt
+      - name: Check reproducible analytics and website scripts
+        run: |
+          python -m pytest -q
+          node --check docs/site.js
+          node --check docs/demo.js
+          node --check docs/insights.js
       - name: Generate real-data summaries from the official UCI dataset
         run: python -m scripts.build_site_data
       - name: Upload the static website and generated data
