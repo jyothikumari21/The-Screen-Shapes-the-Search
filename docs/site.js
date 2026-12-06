@@ -34,8 +34,10 @@ function renderTrail(data) {
     card.appendChild(element('span','trail-model',click.model || 'Product code unavailable'));
     card.appendChild(element('span','trail-meta','Position: ' + (click.position || 'not recorded')));
     card.appendChild(element('span','trail-meta','Category code: ' + click.category));
-    card.appendChild(element('span','trail-meta','Price: ' +
-      (click.price === null ? 'not recorded' : '
+    const price = click.price === null ? 'not recorded' : String.fromCharCode(36) + Number(click.price).toFixed(2);
+    card.appendChild(element('span','trail-meta','Price: ' + price));
+    out.appendChild(card);
+  }
 }
 function renderChart() {
   if (!dataset) return;
