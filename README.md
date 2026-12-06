@@ -6,6 +6,10 @@
 
 This repository turns the original storyboard into a reproducible, public GitHub Pages data story. **No Streamlit account or server is needed.** Python is run by GitHub Actions, and a static website displays the results.
 
+### New: interactive clickstream lab
+
+Open the [**Try a click — What you see vs. what the data records**](https://jyothikumari21.github.io/The-Screen-Shapes-the-Search/#try) section. Click one of six fictional products to watch a structured event appear, inspect the click sequence, reset it or download your local demonstration as CSV. **All sample products, prices and your interactions are illustrative and remain in your browser; they are not historical UCI findings and are not uploaded or tracked.** The separate Maya session and analytics charts use the original dataset.
+
 ## 🌐 Project website
 
 **Live website:** [The Screen Shapes the Search](https://jyothikumari21.github.io/The-Screen-Shapes-the-Search/)
@@ -45,7 +49,9 @@ Raw data is **not** uploaded to this repository. When the publishing workflow ru
 | `scripts/build_site_data.py` | Prepare aggregate JSON for the website |
 | `docs/index.html` | The story's text and structure |
 | `docs/style.css` | The website's visual design |
-| `docs/site.js` | Loads the JSON and updates charts when filters change |
+| `docs/site.js` | Loads the real-data JSON and updates charts when filters change |
+| `docs/demo.js` | Browser-only demonstration: creates click events, reset and CSV download |
+| `docs/demo.css` | Styles the interactive demonstration |
 | `.github/workflows/pages.yml` | Automates build and publication |
 | `docs/METHODOLOGY.md` | Data limitations and decisions |
 | `docs/ROADMAP.md` | Improvements still to complete |
